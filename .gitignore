@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Large data files - keep local only
+data/
+*.csv
+
+# Large model files - keep only essential ones
+models/train/Random_Forest.joblib
+models/train/Decision_Tree.joblib
+models/train/Logistic_Regression.joblib
+models/train/Naive_Bayes.joblib
+models/train/SVM.joblib
+
+# Keep only these models (smaller, essential)
+# models/train/best_model_Random_Forest.joblib
+# models/train/tfidf_vectorizer.joblib
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# React
+/ui/build
+/ui/.env.local
+/ui/.env.development.local
+/ui/.env.test.local
+/ui/.env.production.local
+
+# Vercel
+.vercel
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+*.log
+logs/
