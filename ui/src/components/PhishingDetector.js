@@ -19,6 +19,25 @@ const PhishingDetector = () => {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
+  const [apiStatus, setApiStatus] = useState('checking'); // checking, online, offline
+
+  // Check API health on component mount
+  React.useEffect(() => {
+    const checkApiHealth = async () => {
+      try {
+        const response = await axios.get(`${API_BASE_URL}/health`, { timeout: 5000 });
+        setApiStatus('online');
+      } catch (err) {
+        setApiStatus('offline');
+        console.error('API health check failed:', err);
+      }
+    };
+
+    checkApiHealth();
+    // Check every 30 seconds
+    const interval = setInterval(checkApiHealth, 30000);
+    return () => clearInterval(interval);
+  }, []);
 
   const exampleEmails = [
     {
@@ -71,6 +90,27 @@ const PhishingDetector = () => {
 
   return (
     <div className="max-w-6xl mx-auto">
+      {/* API Status Banner */}
+      {apiStatus === 'offline' && (
+        <div className="mb-6 bg-red-500/10 backdrop-blur-xl border border-red-500/30 rounded-2xl p-4 flex items-center gap-3 animate-fade-in">
+          <ExclamationTriangleIcon className="h-6 w-6 text-red-500 flex-shrink-0" />
+          <div className="flex-1">
+            <p className="text-red-700 font-semibold">API Server Offline</p>
+            <p className="text-red-600 text-sm">The backend API is currently unavailable. Please make sure the Flask server is running.</p>
+          </div>
+        </div>
+      )}
+
+      {apiStatus === 'online' && (
+        <div className="mb-6 bg-green-500/10 backdrop-blur-xl border border-green-500/30 rounded-2xl p-4 flex items-center gap-3 animate-fade-in">
+          <CheckCircleIcon className="h-6 w-6 text-green-500 flex-shrink-0" />
+          <div className="flex-1">
+            <p className="text-green-700 font-semibold">API Connected ✓</p>
+            <p className="text-green-600 text-sm">Backend server is online and ready to analyze emails.</p>
+          </div>
+        </div>
+      )}
+
       {/* Main Card */}
       <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl overflow-hidden card-shadow fade-in border border-white/20">
         {/* Header Section */}
